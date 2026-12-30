@@ -1,0 +1,116 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Empanadas El Buen Sabor{% endblock %}</title>
+
+  <!-- Estilos CSS Externos -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  {% block extra_css %}{% endblock %}
+
+  <!-- Tipografías de Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+
+  <!-- PANTALLA DE CARGA (LOADER) -->
+  <div id="loader">
+    <div class="loader-content">
+      <img src="{% static 'img/logo-loader.png' %}" alt="Logo" class="loader-logo" id="loader-logo-img" />
+      <span id="loader-emoji" class="loader-emoji-fallback">🥟</span>
+      <h2>Empanadas El Buen Sabor</h2>
+      <p>Preparando el sabor...</p>
+      <div class="barra-contenedor">
+        <div class="barra-progreso"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER / NAVBAR ESTILO E-COMMERCE -->
+  <header id="navbar">
+    <div class="nav-container">
+
+      <!-- LOGO + MARCA -->
+      <div class="nav-brand">
+        <a href="{% url 'productos:lista_productos' %}#inicio" class="brand-link">
+          <img src="{% static 'img/logo-loader.png' %}" alt="Logo Sabor" class="nav-header-logo" id="nav-header-logo-img" />
+          <div class="nav-logo-text">
+            EMPANADAS <br /><span>EL BUEN SABOR</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- BARRA DE BÚSQUEDA CENTRAL -->
+      <div class="nav-search-box">
+        <input type="text" placeholder="Buscar empanadas, combos, bebidas..." class="search-input" />
+        <button type="button" class="search-btn" aria-label="Buscar">🔍</button>
+      </div>
+
+      <!-- MENÚ DE NAVEGACIÓN Y ACCIONES DE USUARIO -->
+      <div class="nav-actions">
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Abrir menú">☰</button>
+
+        <nav class="nav-links" id="nav-links">
+          <a href="{% url 'productos:lista_productos' %}#menu" class="nav-link-item">Menú</a>
+          <a href="{% url 'productos:lista_productos' %}#pedidos" class="nav-link-item">Pedir Domicilio</a>
+          <a href="{% url 'productos:lista_productos' %}#nosotros" class="nav-link-item">Nosotros</a>
+          <a href="#footer" class="nav-link-item">Contacto</a>
+        </nav>
+
+        <!-- HERRAMIENTAS Y LOGIN EN HEADER -->
+        <div class="user-tools">
+          <button type="button" class="tool-btn" id="btn-config" title="Configuración">⚙️</button>
+          <a href="#" class="tool-btn btn-auth" title="Iniciar Sesión">👤</a>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- CONTENIDO DE CADA MÓDULO -->
+  <main id="contenido-principal">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- BOTÓN FLOTANTE DEL CARRITO DE COMPRAS -->
+  <button type="button" class="cart-floating-btn" id="btn-floating-cart" title="Ver Carrito de Pedidos">
+    🛒
+    <span class="cart-badge" id="cart-count">0</span>
+  </button>
+
+  <!-- FOOTER -->
+  <footer id="footer" class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>Empanadas El Buen Sabor</h3>
+        <p>Tradición en cada bocado. Las mejores empanadas artesanales de la ciudad.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto &amp; Pedidos</h4>
+        <p>📞 Teléfono: +57 300 123 4567</p>
+        <p>📍 Dirección: Calle Principal # 12-34</p>
+        <p>✉️ Correo: contacto@elbuensabor.com</p>
+      </div>
+      <div class="footer-col">
+        <h4>Horarios de Atención</h4>
+        <p>Lunes a Viernes: 7:00 AM - 8:00 PM</p>
+        <p>Sábados y Domingos: 8:00 AM - 9:00 PM</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Empanadas El Buen Sabor. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Lógica JavaScript Externa -->
+  <script src="{% static 'js/index.js' %}"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

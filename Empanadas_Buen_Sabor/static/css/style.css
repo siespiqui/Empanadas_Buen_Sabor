@@ -589,3 +589,31 @@ body {
     font-size: 2.5rem;
   }
 }
+/* FILTROS DE CATEGORÍA (Módulo 3 - EM-967) */
+
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.filter-btn {
+  padding: 8px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #3d2214;
+  background-color: #ffffff;
+  border: 1px solid #d9b89c;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background-color: #f59e0b;
+  color: #ffffff;
+  border-color: #f59e0b;
+}
